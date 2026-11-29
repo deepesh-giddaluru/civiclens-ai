@@ -185,7 +185,7 @@ let aiPriority = "Medium";
 let aiAnalysis = "";
 
 try {
-  const aiResponse = await fetch("http://localhost:5000/api/ai/analyze", {
+  const aiResponse = await fetch("https://civiclens-ai-backend-ejws.onrender.com/api/ai/analyze", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
