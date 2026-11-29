@@ -1,0 +1,123 @@
+
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: #080d1c;
+  color: #fff;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 470px;
+  padding: 38px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  background: #111a2e;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.register-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  border-radius: 16px;
+  background: rgba(59,130,246,0.15);
+  color: #60a5fa;
+}
+
+.register-card h1 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.register-card > p {
+  text-align: center;
+  color: #94a3b8;
+  margin-bottom: 28px;
+}
+
+.register-card form label {
+  display: block;
+  margin: 16px 0 8px;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.register-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  background: #0b1220;
+  color: #94a3b8;
+}
+
+.register-input:focus-within {
+  border-color: #3b82f6;
+}
+
+.register-input input {
+  width: 100%;
+  padding: 14px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 14px;
+}
+
+.register-input input::placeholder {
+  color: #64748b;
+}
+
+.register-card form button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #2563eb, #06b6d4);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.register-card form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.register-message {
+  margin-top: 15px;
+  color: #fbbf24;
+  font-size: 13px;
+}
+
+.register-login {
+  margin-top: 24px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.register-login a {
+  color: #60a5fa;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .register-card {
+    padding: 25px 20px;
+  }
+}
