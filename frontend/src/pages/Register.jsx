@@ -3,7 +3,6 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { User, Mail, Phone, Lock, ShieldCheck } from "lucide-react";
-import "./Register.css";
 
 export default function Register() {
   const navigate = useNavigate();
