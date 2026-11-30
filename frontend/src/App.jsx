@@ -35,7 +35,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 const features = [
   {
     icon: ScanSearch,
-    title: "AI Issue Detection",
+    title: "AI-Assisted Assessment",
     description:
       "Assess a citizen's written complaint and return an AI-assisted issue summary, priority suggestion and practical next steps.",
     color: "text-indigo-400",
@@ -43,7 +43,7 @@ const features = [
   },
   {
     icon: MapPin,
-    title: "Intelligent Mapping",
+    title: "GPS Location Capture",
     description:
       "Capture GPS coordinates and open a reported issue's location in Google Maps for review.",
     color: "text-cyan-400",
@@ -168,7 +168,7 @@ function DashboardPreview() {
 
   const stats = [
     { label: "Total Reports", value: "1,284", change: "+12.8%", icon: Activity },
-    { label: "Issues Detected", value: "846", change: "+8.4%", icon: ScanSearch },
+    { label: "AI-Assisted Reviews", value: "846", change: "Illustrative", icon: ScanSearch },
     { label: "Resolved Issues", value: "972", change: "+16.2%", icon: CheckCircle2 },
   ];
 
