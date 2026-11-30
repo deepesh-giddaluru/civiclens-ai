@@ -440,62 +440,96 @@ function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden px-5 pb-24 pt-40 lg:px-8 lg:pt-48"
+      className="relative isolate overflow-hidden px-5 pb-16 pt-32 sm:pt-36 lg:px-8 lg:pb-24 lg:pt-40"
     >
-      <div className="hero-grid absolute inset-0 pointer-events-none" />
-      <div className="pointer-events-none absolute left-1/2 top-28 h-96 w-96 -translate-x-1/2 rounded-full bg-indigo-600/15 blur-[130px]" />
+      <div className="hero-grid pointer-events-none absolute inset-0 -z-20" />
+      <div className="pointer-events-none absolute -left-40 top-24 -z-10 h-[420px] w-[420px] rounded-full bg-indigo-600/15 blur-[140px]" />
+      <div className="pointer-events-none absolute -right-40 top-44 -z-10 h-[460px] w-[460px] rounded-full bg-cyan-500/[0.08] blur-[150px]" />
 
-      <div className="relative mx-auto max-w-7xl">
-        <div className="mx-auto max-w-4xl text-center">
-          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-indigo-400/20 bg-indigo-400/[0.08] px-4 py-2 text-xs font-medium text-indigo-300">
-            <Sparkles size={14} />
-            The future of smarter civic infrastructure
-            <ChevronRight size={14} />
+      <div className="mx-auto grid max-w-7xl items-center gap-12 xl:grid-cols-[0.86fr_1.14fr] xl:gap-10">
+        <div className="animate-enter max-w-2xl">
+          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-indigo-400/20 bg-indigo-400/[0.08] px-3.5 py-2 text-[11px] font-semibold text-indigo-200">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 pulse-dot" />
+            CIVIC REPORTING, REIMAGINED
+            <ChevronRight size={13} />
           </div>
 
-          <h1 className="text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-6xl lg:text-7xl">
-            Building Smarter Cities
-            <br />
-            with <span className="gradient-text">Artificial Intelligence.</span>
+          <h1 className="max-w-[760px] text-[2.7rem] font-semibold leading-[1.08] tracking-[-0.045em] text-white sm:text-6xl lg:text-[4.25rem]">
+            Give every civic issue
+            <span className="mt-1 block gradient-text">a path to resolution.</span>
           </h1>
 
-          <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">
-            Report civic problems with clear descriptions, photos and location details. CivicLens AI helps organize submissions, supports issue assessment and gives citizens visibility into progress.
+          <p className="mt-7 max-w-xl text-sm leading-7 text-slate-400 sm:text-base sm:leading-8">
+            A shared workspace for citizens and civic teams. Submit a local issue with its location and photo, get AI-assisted assessment, and follow progress through resolution.
           </p>
 
-          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
-              href="#features"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-500 px-7 py-4 text-sm font-semibold text-white shadow-xl shadow-indigo-500/20 transition hover:-translate-y-1 hover:bg-indigo-400"
+              href="/login"
+              className="btn-primary min-h-12 px-6 text-sm"
             >
-              Explore the Platform <ArrowRight size={17} />
+              Report an issue <ArrowRight size={17} />
             </a>
             <a
               href="#workflow"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-7 py-4 text-sm font-semibold text-slate-200 transition hover:bg-white/[0.08]"
+              className="btn-secondary min-h-12 px-6 text-sm"
             >
-              Discover How It Works
+              See how it works <ChevronRight size={16} />
             </a>
           </div>
 
-          <div className="mt-9 flex flex-wrap justify-center gap-x-7 gap-y-3 text-xs text-slate-500">
-            <span className="flex items-center gap-2">
-              <CheckCircle2 size={14} className="text-emerald-400" />
-              AI-assisted analysis
-            </span>
-            <span className="flex items-center gap-2">
-              <CheckCircle2 size={14} className="text-emerald-400" />
-              Location intelligence
-            </span>
-            <span className="flex items-center gap-2">
-              <CheckCircle2 size={14} className="text-emerald-400" />
-              Smart issue tracking
-            </span>
+          <div className="mt-9 grid max-w-xl gap-3 border-t border-white/[0.08] pt-6 sm:grid-cols-3">
+            {[
+              { icon: Camera, title: "Add evidence", detail: "Photo and description" },
+              { icon: MapPin, title: "Pin the place", detail: "GPS coordinates" },
+              { icon: Activity, title: "Follow progress", detail: "Status updates" },
+            ].map((item) => (
+              <div key={item.title} className="flex items-start gap-2.5">
+                <span className="mt-0.5 rounded-lg bg-white/[0.05] p-2 text-indigo-300">
+                  <item.icon size={15} />
+                </span>
+                <span>
+                  <span className="block text-xs font-semibold text-slate-200">{item.title}</span>
+                  <span className="mt-1 block text-[10px] text-slate-500">{item.detail}</span>
+                </span>
+              </div>
+            ))}
           </div>
         </div>
 
-        <div className="float-animation mx-auto mt-20 max-w-5xl">
-          <DashboardPreview />
+        <div className="relative animate-enter xl:pl-2" style={{ animationDelay: "120ms" }}>
+          <div className="pointer-events-none absolute -inset-8 -z-10 rounded-[36px] bg-gradient-to-br from-indigo-500/15 via-transparent to-cyan-400/10 blur-2xl" />
+          <div className="mb-3 flex items-center justify-between px-1">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[.2em] text-slate-500">Inside CivicLens</p>
+              <p className="mt-1 text-xs font-semibold text-slate-300">Civic operations overview</p>
+            </div>
+            <span className="rounded-full border border-white/10 bg-white/[0.035] px-3 py-1.5 text-[10px] text-slate-400">
+              Product preview
+            </span>
+          </div>
+          <div className="rounded-[22px] border border-white/[0.12] bg-[#0d1424]/80 p-1.5 shadow-[0_30px_100px_rgba(0,0,0,.5)] sm:p-2">
+            <DashboardPreview />
+          </div>
+          <div className="pointer-events-none absolute -bottom-5 -left-3 hidden rounded-xl border border-emerald-400/20 bg-[#0c1720]/95 px-4 py-3 shadow-xl shadow-black/30 sm:block">
+            <div className="flex items-center gap-2 text-[11px] font-semibold text-emerald-300">
+              <CheckCircle2 size={14} /> Track every update
+            </div>
+            <p className="mt-1 text-[10px] text-slate-500">From report to resolution</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto mt-20 max-w-7xl border-y border-white/[0.07] py-5">
+        <div className="flex flex-col gap-3 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
+          <p className="text-xs font-semibold text-slate-400">One connected civic workflow</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[10px] font-medium uppercase tracking-[.12em] text-slate-500 sm:justify-end">
+            <span>01 <b className="ml-1.5 text-slate-300">Report</b></span>
+            <ArrowRight size={12} className="text-indigo-400"/>
+            <span>02 <b className="ml-1.5 text-slate-300">Assess</b></span>
+            <ArrowRight size={12} className="text-indigo-400"/>
+            <span>03 <b className="ml-1.5 text-slate-300">Resolve</b></span>
+          </div>
         </div>
       </div>
     </section>
