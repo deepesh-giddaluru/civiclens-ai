@@ -67,7 +67,7 @@ const features = [
   },
   {
     icon: BarChart3,
-    title: "Advanced Analytics",
+    title: "Operations Overview",
     description:
       "Review report totals and status counts in a focused operations dashboard.",
     color: "text-orange-400",
@@ -75,7 +75,7 @@ const features = [
   },
   {
     icon: BrainCircuit,
-    title: "AI-Powered Insights",
+    title: "AI-Assisted Insights",
     description:
       "Summarize complaint context and recommended follow-up actions to support informed civic review.",
     color: "text-pink-400",
@@ -246,7 +246,7 @@ function DashboardPreview() {
             <div className="rounded-xl border border-white/[0.07] bg-[#0c1220] p-4">
               <div className="mb-4 flex items-center justify-between">
                 <span className="text-xs font-semibold text-white">
-                  City Issue Distribution
+                  Location-aware reporting
                 </span>
                 <MapPin size={15} className="text-indigo-400" />
               </div>
@@ -290,7 +290,7 @@ function DashboardPreview() {
                 </svg>
                 <div className="absolute bottom-3 left-3 rounded-lg border border-white/10 bg-[#080b14]/90 px-3 py-2">
                   <p className="text-[9px] text-slate-500">MAP VIEW</p>
-                  <p className="text-xs font-semibold text-white">City Overview</p>
+                  <p className="text-xs font-semibold text-white">Location preview</p>
                 </div>
               </div>
 
@@ -549,8 +549,8 @@ function Features() {
             <span className="gradient-text"> smarter cities.</span>
           </h2>
           <p className="mt-5 leading-7 text-slate-400">
-            A unified digital ecosystem that connects AI detection,
-            infrastructure monitoring and intelligent civic management.
+            A focused toolkit for reporting civic issues, assessing submissions
+            and keeping citizens and administrators aligned.
           </p>
         </div>
 
