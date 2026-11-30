@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
-import { ShieldCheck, Lock } from "lucide-react";
+import { ShieldCheck, Lock, ArrowLeft } from "lucide-react";
 
 export default function ResetPassword() {
   const navigate = useNavigate();
