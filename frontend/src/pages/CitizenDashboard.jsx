@@ -11,6 +11,9 @@ import {
   Clock,
   CheckCircle2,
   AlertCircle,
+  Activity,
+  ArrowRight,
+  Sparkles,
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
 
@@ -262,282 +265,151 @@ const { error: insertError } = await supabase
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#080b14] flex items-center justify-center text-white">
-        Loading your dashboard...
+      <div className="min-h-screen bg-[#080b14] p-6 text-white">
+        <div className="mx-auto max-w-7xl animate-pulse space-y-6">
+          <div className="h-14 rounded-2xl bg-white/[0.04]"/>
+          <div className="h-28 w-1/2 rounded-2xl bg-white/[0.04]"/>
+          <div className="grid gap-4 sm:grid-cols-3">{[1,2,3].map((n)=><div key={n} className="h-32 rounded-2xl bg-white/[0.04]"/>)}</div>
+          <div className="h-96 rounded-2xl bg-white/[0.04]"/>
+        </div>
       </div>
     );
   }
 
+  const inProgress = reports.filter((r) => r.status === "In Progress").length;
+  const resolved = reports.filter((r) => r.status === "Resolved").length;
+
   return (
-    <div className="min-h-screen bg-[#080b14] text-white">
-      <header className="border-b border-white/10 bg-[#0c1020]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5">
-          <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-indigo-500 p-2">
-              <ShieldCheck size={24} />
+    <div className="min-h-screen bg-[#080b14] text-slate-100">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[248px] flex-col border-r border-white/[0.07] bg-[#0a0f1c] px-5 py-6 lg:flex">
+        <a href="/" className="mb-10 flex items-center gap-3">
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-500 text-white shadow-lg shadow-indigo-950/40"><ShieldCheck size={21}/></span>
+          <span><span className="block text-[15px] font-bold tracking-tight">CivicLens <b className="text-indigo-400">AI</b></span><span className="mt-0.5 block text-[9px] font-semibold uppercase tracking-[.2em] text-slate-500">Citizen portal</span></span>
+        </a>
+        <p className="mb-3 px-3 text-[10px] font-semibold uppercase tracking-[.18em] text-slate-600">My workspace</p>
+        <div className="rounded-xl border border-indigo-400/15 bg-indigo-400/10 px-3 py-3 text-sm font-semibold text-indigo-200"><FileText className="mr-3 inline" size={17}/> My reports</div>
+        <div className="mt-auto rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4">
+          <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-slate-300"><span className="h-2 w-2 rounded-full bg-emerald-400"/> Citizen access</div>
+          <p className="break-all text-[11px] leading-relaxed text-slate-500">{user?.email}</p>
+        </div>
+      </aside>
+
+      <div className="lg:pl-[248px]">
+        <header className="sticky top-0 z-20 border-b border-white/[0.07] bg-[#080b14]/85 backdrop-blur-xl">
+          <div className="mx-auto flex h-[72px] max-w-[1500px] items-center justify-between gap-4 px-5 sm:px-8">
+            <div className="flex items-center gap-3 lg:hidden">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-indigo-500"><ShieldCheck size={19}/></span>
+              <span className="font-bold">CivicLens <b className="text-indigo-400">AI</b></span>
             </div>
+            <div className="hidden lg:block"><p className="text-xs text-slate-500">Citizen portal / My workspace</p><p className="text-sm font-semibold text-slate-200">Your civic activity</p></div>
+            <div className="ml-auto flex items-center gap-3">
+              <span className="hidden max-w-[240px] truncate text-xs text-slate-500 sm:block">{user?.email}</span>
+              <button onClick={handleLogout} className="btn-secondary text-xs"><LogOut size={15}/> Sign out</button>
+            </div>
+          </div>
+        </header>
+
+        <main className="mx-auto max-w-[1500px] px-5 py-8 sm:px-8 sm:py-10">
+          <section className="animate-enter mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
-              <h1 className="text-xl font-bold">
-                CivicLens <span className="text-indigo-400">AI</span>
-              </h1>
-              <p className="text-xs text-slate-400">Citizen Dashboard</p>
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-indigo-400/15 bg-indigo-400/[0.07] px-3 py-1.5 text-[11px] font-semibold text-indigo-200"><Sparkles size={13}/> COMMUNITY REPORTING</div>
+              <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Make your city better<span className="text-indigo-400">.</span></h1>
+              <p className="mt-2 max-w-xl text-sm leading-6 text-slate-400">Report local issues, add evidence and follow progress as your community works toward a solution.</p>
             </div>
-          </div>
-
-          <button
-            onClick={handleLogout}
-            className="flex items-center gap-2 rounded-lg border border-white/10 px-4 py-2 text-sm hover:bg-white/10"
-          >
-            <LogOut size={16} /> Logout
-          </button>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-7xl px-5 py-10">
-        <section className="mb-8">
-          <p className="text-sm text-indigo-400">Citizen Portal</p>
-          <h2 className="mt-2 text-3xl font-bold">
-            Welcome to CivicLens AI
-          </h2>
-          <p className="mt-2 text-slate-400">
-            Report civic problems and track their progress.
-          </p>
-          <p className="mt-2 text-sm text-slate-500">
-            Signed in as: {user?.email}
-          </p>
-        </section>
-
-        <section className="mb-8 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-            <FileText className="mb-3 text-indigo-400" />
-            <p className="text-sm text-slate-400">Total Reports</p>
-            <p className="mt-2 text-3xl font-bold">{reports.length}</p>
-          </div>
-
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-            <Clock className="mb-3 text-orange-400" />
-            <p className="text-sm text-slate-400">In Progress</p>
-            <p className="mt-2 text-3xl font-bold">
-              {reports.filter((r) => r.status === "In Progress").length}
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-            <CheckCircle2 className="mb-3 text-emerald-400" />
-            <p className="text-sm text-slate-400">Resolved</p>
-            <p className="mt-2 text-3xl font-bold">
-              {reports.filter((r) => r.status === "Resolved").length}
-            </p>
-          </div>
-        </section>
-
-        <div className="grid gap-8 lg:grid-cols-2">
-          <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-            <div className="mb-6 flex items-center gap-3">
-              <PlusCircle className="text-indigo-400" size={23} />
-              <h3 className="text-xl font-semibold">Report a Civic Issue</h3>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div>
-                <label className="mb-2 block text-sm text-slate-300">
-                  Issue Type
-                </label>
-                <select
-                  value={form.issue_type}
-                  onChange={(e) =>
-                    setForm({ ...form, issue_type: e.target.value })
-                  }
-                  className="w-full rounded-lg border border-white/10 bg-[#101827] p-3 text-white"
-                >
-                  <option>Road Damage</option>
-                  <option>Garbage Accumulation</option>
-                  <option>Water Leakage</option>
-                  <option>Streetlight Problem</option>
-                  <option>Drainage Problem</option>
-                  <option>Other</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="mb-2 block text-sm text-slate-300">
-                  Description
-                </label>
-                <textarea
-                  value={form.description}
-                  onChange={(e) =>
-                    setForm({ ...form, description: e.target.value })
-                  }
-                  placeholder="Describe the civic issue..."
-                  rows="4"
-                  required
-                  className="w-full rounded-lg border border-white/10 bg-[#101827] p-3 text-white"
-                />
-              </div>
-
-              <div>
-                <label className="mb-2 block text-sm text-slate-300">
-                  <MapPin size={15} className="mr-1 inline" />
-                  Location
-                </label>
-                <input
-                  value={form.location_text}
-                  onChange={(e) =>
-                    setForm({ ...form, location_text: e.target.value })
-                  }
-                  placeholder="Enter area, street or landmark"
-                  required
-                  className="w-full rounded-lg border border-white/10 bg-[#101827] p-3 text-white"
-                />
-                <button
-                    type="button"
-                    onClick={getCurrentLocation}
-                    disabled={gettingLocation}
->
-                    📍 Use My Current Location
-                </button>
-
-{gpsLocation.latitude !== null && (
-  <p className="mt-2 text-xs text-green-400">
-    GPS location captured successfully!
-  </p>
-)} 
-              </div>
-
-              <div>
-                <label className="mb-2 block text-sm text-slate-300">
-                  <Camera size={15} className="mr-1 inline" />
-                  Upload Issue Image (Optional)
-                </label>
-                <input
-                  id="report-image"
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-
-                    if (file && file.size > 5 * 1024 * 1024) {
-                      setError("Image must be smaller than 5 MB.");
-                      e.target.value = "";
-                      return;
-                    }
-
-                    setError("");
-                    setForm({ ...form, image: file || null });
-                  }}
-                  className="w-full rounded-lg border border-white/10 bg-[#101827] p-3 text-sm text-slate-300"
-                />
-                <p className="mt-1 text-xs text-slate-500">
-                  JPG, PNG or WEBP · Maximum 5 MB
-                </p>
-              </div>
-
-              {message && (
-                <p className="rounded-lg bg-emerald-500/10 p-3 text-sm text-emerald-400">
-                  {message}
-                </p>
-              )}
-
-              {error && (
-                <p className="rounded-lg bg-red-500/10 p-3 text-sm text-red-400">
-                  {error}
-                </p>
-              )}
-
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full rounded-lg bg-indigo-500 px-5 py-3 font-semibold text-white transition hover:bg-indigo-400 disabled:opacity-50"
-              >
-                {submitting ? "Submitting..." : "Submit Civic Report"}
-              </button>
-            </form>
+            <div className="flex items-center gap-2 text-xs text-slate-500"><Activity size={15} className="text-emerald-400}/> Your reports are private to your account</div>
           </section>
 
-          <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-            <div className="mb-6 flex items-center gap-3">
-              <FileText className="text-indigo-400" size={23} />
-              <h3 className="text-xl font-semibold">My Reports</h3>
-            </div>
+          <section className="mb-8 grid gap-4 sm:grid-cols-3">
+            {[
+              {label:"Total reports",value:reports.length,hint:"Issues you have submitted",icon:FileText,tone:"indigo"},
+              {label:"In progress",value:inProgress,hint:"Currently being addressed",icon:Clock,tone:"sky"},
+              {label:"Resolved",value:resolved,hint:"Marked as complete",icon:CheckCircle2,tone:"emerald"},
+            ].map((item)=>(
+              <article key={item.label} className="surface interactive-card rounded-2xl p-5">
+                <div className="flex items-center justify-between"><p className="text-sm text-slate-400">{item.label}</p><span className={`rounded-xl p-2.5 ${item.tone==="sky"?"bg-sky-400/10 text-sky-300":item.tone==="emerald"?"bg-emerald-400/10 text-emerald-300":"bg-indigo-400/10 text-indigo-300"}`}><item.icon size={18}/></span></div>
+                <p className="mt-3 text-3xl font-semibold tracking-tight text-white">{item.value}</p><p className="mt-1 text-xs text-slate-500">{item.hint}</p>
+              </article>
+            ))}
+          </section>
 
-            {reports.length === 0 ? (
-              <div className="py-12 text-center text-slate-400">
-                <AlertCircle className="mx-auto mb-3" size={35} />
-                <p>No reports submitted yet.</p>
-                <p className="mt-2 text-xs">
-                  Your submitted reports will appear here.
-                </p>
+          <div className="grid items-start gap-6 2xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+            <section className="surface rounded-2xl p-5 sm:p-7">
+              <div className="mb-6 flex items-start gap-3">
+                <span className="rounded-xl bg-indigo-400/10 p-2.5 text-indigo-300"><PlusCircle size={20}/></span>
+                <div><h2 className="text-lg font-semibold text-white">Submit a civic report</h2><p className="mt-1 text-xs leading-5 text-slate-500">Share enough detail to help the team understand the issue.</p></div>
               </div>
-            ) : (
-              <div className="space-y-4">
-                {reports.map((report) => (
-                  <article
-                    key={report.id}
-                    className="rounded-xl border border-white/10 bg-[#101827] p-4"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <h4 className="font-semibold">{report.issue_type}</h4>
-                        <p className="mt-1 text-xs text-slate-400">
-                          {report.location_text}
-                        </p>
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div>
+                  <label className="mb-2 block text-xs font-semibold text-slate-300" htmlFor="issue-type">Issue type</label>
+                  <select id="issue-type" value={form.issue_type} onChange={(e)=>setForm({...form,issue_type:e.target.value})} className="field text-sm">
+                    <option>Road Damage</option><option>Garbage Accumulation</option><option>Water Leakage</option><option>Streetlight Problem</option><option>Drainage Problem</option><option>Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="mb-2 block text-xs font-semibold text-slate-300" htmlFor="issue-description">Description</label>
+                  <textarea id="issue-description" value={form.description} onChange={(e)=>setForm({...form,description:e.target.value})} placeholder="Describe what happened, how long it has been present and how it affects the area..." rows={5} required className="field resize-y text-sm"/>
+                  <p className="mt-1.5 text-[10px] text-slate-600">Clear, specific details help reviewers assess the report.</p>
+                </div>
+                <div>
+                  <label className="mb-2 block text-xs font-semibold text-slate-300" htmlFor="issue-location"><MapPin size={13} className="mr-1 inline text-indigo-300"/> Location</label>
+                  <input id="issue-location" value={form.location_text} onChange={(e)=>setForm({...form,location_text:e.target.value})} placeholder="Area, street or nearby landmark" required className="field text-sm"/>
+                  <button type="button" onClick={getCurrentLocation} disabled={gettingLocation} className="btn-secondary mt-2 w-full text-xs sm:w-auto"><MapPin size={14}/>{gettingLocation?"Capturing location...":"Use my current location"}</button>
+                  {gpsLocation.latitude !== null && <p className="mt-2 text-xs text-emerald-300">GPS captured · {gpsLocation.latitude.toFixed(5)}, {gpsLocation.longitude.toFixed(5)}</p>}
+                </div>
+                <div>
+                  <label className="mb-2 block text-xs font-semibold text-slate-300" htmlFor="report-image"><Camera size={13} className="mr-1 inline text-indigo-300"/> Supporting image <span className="font-normal text-slate-500">(optional)</span></label>
+                  <label htmlFor="report-image" className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-white/15 bg-white/[0.02] px-4 py-6 text-center transition hover:border-indigo-400/40 hover:bg-indigo-400/[0.04]">
+                    <span className="mb-2 rounded-xl bg-white/[0.06] p-2.5 text-slate-300"><Camera size={19}/></span>
+                    <span className="text-xs font-medium text-slate-200">{form.image ? form.image.name : "Choose a photo to upload"}</span>
+                    <span className="mt-1 text-[10px] text-slate-500">JPG, PNG or WEBP · maximum 5 MB</span>
+                    <input id="report-image" type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e)=>{
+                      const file=e.target.files?.[0];
+                      if(file && file.size>5*1024*1024){setError("Image must be smaller than 5 MB.");e.target.value="";return;}
+                      setError("");setForm({...form,image:file||null});
+                    }}/>
+                  </label>
+                </div>
+                {message && <div role="status" className="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.08] px-4 py-3 text-sm text-emerald-200">{message}</div>}
+                {error && <div role="alert" className="rounded-xl border border-rose-400/20 bg-rose-400/[0.08] px-4 py-3 text-sm text-rose-200">{error}</div>}
+                <button type="submit" disabled={submitting} className="btn-primary w-full disabled:opacity-50">{submitting?"Submitting report...":"Submit civic report"} {!submitting&&<ArrowRight size={16}/>}</button>
+                <p className="text-center text-[10px] leading-5 text-slate-600">Your report and attached evidence are stored securely in your account.</p>
+              </form>
+            </section>
+
+            <section className="surface rounded-2xl p-5 sm:p-7">
+              <div className="mb-6 flex items-start justify-between gap-3">
+                <div className="flex items-start gap-3"><span className="rounded-xl bg-sky-400/10 p-2.5 text-sky-300"><FileText size={20}/></span><div><h2 className="text-lg font-semibold text-white">My reports</h2><p className="mt-1 text-xs text-slate-500">Follow the latest status of your submissions.</p></div></div>
+                <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10px] text-slate-400">{reports.length} total</span>
+              </div>
+              {reports.length===0 ? (
+                <div className="rounded-xl border border-dashed border-white/10 px-5 py-14 text-center"><AlertCircle className="mx-auto mb-3 text-slate-600" size={28}/><p className="text-sm font-medium text-slate-300">Nothing reported yet</p><p className="mt-1 text-xs text-slate-500">Your submitted civic issues will appear here.</p></div>
+              ) : (
+                <div className="space-y-3">
+                  {reports.map((report)=>(
+                    <article key={report.id} className="interactive-card rounded-xl border border-white/[0.08] bg-[#0b1120] p-4">
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div className="min-w-0"><p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">{report.created_at?new Date(report.created_at).toLocaleDateString():"Submitted report"}</p><h3 className="mt-1 text-sm font-semibold text-white">{report.issue_type}</h3><p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500"><MapPin size={12}/>{report.location_text}</p></div>
+                        <span className={`status-pill ${statusStylesForCitizen(report.status)}`}>{report.status||"Reported"}</span>
                       </div>
-                      <span className="rounded-full bg-indigo-500/10 px-3 py-1 text-xs text-indigo-300">
-                        {report.status}
-                      </span>
-                    </div>
-
-                    <p className="mt-3 text-sm text-slate-300">
-  {report.description}
-</p>
-
-{/* AI Analysis */}
-{report.ai_analysis && (
-  <div className="mt-3 rounded-lg border border-blue-400/30 bg-blue-500/10 p-3">
-    <p className="text-sm font-semibold text-blue-300">
-      AI Analysis
-    </p>
-    <p className="mt-1 text-sm text-slate-200 whitespace-pre-line">
-      {report.ai_analysis}
-    </p>
-  </div>
-)}
-
-{/* AI Priority */}
-<div className="mt-3">
-  <span className="text-sm text-slate-300">
-    AI Priority:{" "}
-  </span>
-  <span className={`text-sm font-bold ${
-    report.priority === "High"
-      ? "text-red-400"
-      : report.priority === "Medium"
-      ? "text-yellow-400"
-      : "text-green-400"
-  }`}>
-    {report.priority}
-  </span>
-</div>
-
-
-{report.image_url && (
-  <img
-    src={report.image_url}
-    alt="Civic issue"
-    className="mt-4 w-full max-w-md rounded-xl object-cover"
-  />
-)}
-
-                    <p className="mt-3 text-xs text-slate-500">
-                      {new Date(report.created_at).toLocaleString()}
-                    </p>
-                  </article>
-                ))}
-              </div>
-            )}
-          </section>
-        </div>
-      </main>
+                      <p className="mt-3 whitespace-pre-line text-xs leading-5 text-slate-400">{report.description}</p>
+                      {report.image_url && <a href={report.image_url} target="_blank" rel="noreferrer" className="mt-3 block overflow-hidden rounded-lg border border-white/10"><img src={report.image_url} alt="Your submitted civic issue" className="max-h-48 w-full object-cover"/></a>}
+                      {report.ai_analysis && <div className="mt-3 rounded-lg border border-indigo-400/15 bg-indigo-400/[0.05] p-3"><p className="mb-1.5 flex items-center gap-2 text-[11px] font-semibold text-indigo-200"><Sparkles size={13}/> AI-assisted assessment</p><p className="whitespace-pre-line text-xs leading-5 text-slate-300">{report.ai_analysis}</p></div>}
+                      <div className="mt-3 flex items-center justify-between border-t border-white/[0.06] pt-3"><span className="text-[10px] text-slate-600">{report.created_at?new Date(report.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):""}</span><span className="text-[10px] text-slate-500">Priority: <b className="text-slate-300">{report.priority||"Medium"}</b></span></div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </section>
+          </div>
+          <footer className="py-6 text-center text-[11px] text-slate-600">CivicLens AI · Your voice helps improve your community</footer>
+        </main>
+      </div>
     </div>
   );
+}
+
+function statusStylesForCitizen(status) {
+  if (status === "Resolved") return "border-emerald-400/20 bg-emerald-400/10 text-emerald-300";
+  if (status === "In Progress") return "border-sky-400/20 bg-sky-400/10 text-sky-300";
+  return "border-amber-400/20 bg-amber-400/10 text-amber-300";
 }
