@@ -37,7 +37,7 @@ const features = [
     icon: ScanSearch,
     title: "AI Issue Detection",
     description:
-      "Analyze civic infrastructure images using computer vision to identify potholes, garbage and damaged roads.",
+      "Assess a citizen's written complaint and return an AI-assisted issue summary, priority suggestion and practical next steps.",
     color: "text-indigo-400",
     bg: "bg-indigo-500/10",
   },
@@ -45,7 +45,7 @@ const features = [
     icon: MapPin,
     title: "Intelligent Mapping",
     description:
-      "Visualize reported civic issues on an interactive map with location-based monitoring.",
+      "Capture GPS coordinates and open a reported issue's location in Google Maps for review.",
     color: "text-cyan-400",
     bg: "bg-cyan-500/10",
   },
@@ -53,7 +53,7 @@ const features = [
     icon: ShieldCheck,
     title: "Smart Prioritization",
     description:
-      "Classify issues according to their severity and help administrators prioritize important complaints.",
+      "Give administrators a suggested priority while keeping final review and status decisions in human hands.",
     color: "text-emerald-400",
     bg: "bg-emerald-500/10",
   },
@@ -61,7 +61,7 @@ const features = [
     icon: Activity,
     title: "Real-time Tracking",
     description:
-      "Monitor complaint progress from initial submission to resolution through a unified dashboard.",
+      "Let citizens follow report status as administrators review, update and resolve submitted issues.",
     color: "text-purple-400",
     bg: "bg-purple-500/10",
   },
@@ -69,7 +69,7 @@ const features = [
     icon: BarChart3,
     title: "Advanced Analytics",
     description:
-      "Understand issue distribution, resolution trends and civic infrastructure performance.",
+      "Review report totals and status counts in a focused operations dashboard.",
     color: "text-orange-400",
     bg: "bg-orange-500/10",
   },
@@ -77,7 +77,7 @@ const features = [
     icon: BrainCircuit,
     title: "AI-Powered Insights",
     description:
-      "Transform detected issues into useful information for smarter civic decision-making.",
+      "Summarize complaint context and recommended follow-up actions to support informed civic review.",
     color: "text-pink-400",
     bg: "bg-pink-500/10",
   },
@@ -85,11 +85,11 @@ const features = [
 
 const technologies = [
   { name: "React", detail: "Frontend", icon: "⚛️" },
-  { name: "Python", detail: "AI Backend", icon: "🐍" },
-  { name: "FastAPI", detail: "REST APIs", icon: "⚡" },
-  { name: "YOLO", detail: "Computer Vision", icon: "👁️" },
-  { name: "Supabase", detail: "Database", icon: "🟢" },
-  { name: "Leaflet", detail: "Mapping", icon: "🗺️" },
+  { name: "Vite", detail: "Build tooling", icon: "⚡" },
+  { name: "Node.js", detail: "Runtime", icon: "🟢" },
+  { name: "Express", detail: "Backend API", icon: "🚀" },
+  { name: "Supabase", detail: "Auth & database", icon: "🟩" },
+  { name: "OpenAI API", detail: "AI analysis", icon: "✳️" },
 ];
 
 const reports = [
@@ -460,9 +460,7 @@ function Hero() {
           </h1>
 
           <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">
-            Detect civic infrastructure issues, monitor urban problems and
-            transform real-world images into actionable insights with
-            intelligent computer vision.
+            Report civic problems with clear descriptions, photos and location details. CivicLens AI helps organize submissions, supports issue assessment and gives citizens visibility into progress.
           </p>
 
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
@@ -483,7 +481,7 @@ function Hero() {
           <div className="mt-9 flex flex-wrap justify-center gap-x-7 gap-y-3 text-xs text-slate-500">
             <span className="flex items-center gap-2">
               <CheckCircle2 size={14} className="text-emerald-400" />
-              AI-powered detection
+              AI-assisted analysis
             </span>
             <span className="flex items-center gap-2">
               <CheckCircle2 size={14} className="text-emerald-400" />
@@ -559,19 +557,19 @@ function Workflow() {
       number: "01",
       icon: Camera,
       title: "Capture an Issue",
-      description: "Citizens upload an image of a civic infrastructure problem.",
+      description: "Citizens describe the issue, add a location and optionally attach a photo.",
     },
     {
       number: "02",
       icon: BrainCircuit,
       title: "AI Analysis",
-      description: "Computer vision analyzes the image and identifies the issue.",
+      description: "The report details are assessed by the configured AI service, with a fallback when it is unavailable.",
     },
     {
       number: "03",
       icon: MapPin,
       title: "Smart Classification",
-      description: "The issue is categorized, prioritized and associated with a location.",
+      description: "The submitted report is stored with its location and a suggested priority for administrator review.",
     },
     {
       number: "04",
@@ -589,7 +587,7 @@ function Workflow() {
             Simple Workflow
           </p>
           <h2 className="mt-5 text-3xl font-bold text-white sm:text-5xl">
-            From image to <span className="gradient-text">action.</span>
+            From report to <span className="gradient-text">resolution.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-slate-400">
             A straightforward workflow connects citizens, artificial
@@ -670,8 +668,7 @@ function Contact() {
             Let's build a smarter tomorrow.
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-slate-400">
-            Discover how artificial intelligence can transform the way civic
-            infrastructure issues are identified, monitored and managed.
+            See how a shared reporting workflow can help citizens and administrators document, review and track local infrastructure issues.
           </p>
           <a
             href="#home"
