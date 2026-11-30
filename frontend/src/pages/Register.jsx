@@ -69,91 +69,34 @@ export default function Register() {
   }
 
   return (
-    <main className="register-page">
-      <div className="register-card">
-        <div className="register-icon">
-          <ShieldCheck size={32} />
-        </div>
-
-        <h1>Create Your Account</h1>
-        <p>Join CivicLens AI and help build smarter cities.</p>
-
-        <form onSubmit={handleRegister}>
-          <label>Full Name</label>
-          <div className="register-input">
-            <User size={18} />
-            <input
-              name="name"
-              placeholder="Enter your full name"
-              value={form.name}
-              onChange={handleChange}
-              required
-            />
+    <main className="auth-shell">
+      <Link to="/" className="absolute left-5 top-6 z-10 flex items-center gap-3 sm:left-8">
+        <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-500 text-white"><ShieldCheck size={21}/></span>
+        <span><span className="block text-sm font-bold tracking-tight text-white">CivicLens <b className="text-indigo-400">AI</b></span><span className="block text-[9px] font-semibold uppercase tracking-[.2em] text-slate-500">Smarter cities</span></span>
+      </Link>
+      <section className="auth-card max-w-[520px]">
+        <div className="auth-icon"><User size={23}/></div>
+        <p className="mt-5 text-[10px] font-bold uppercase tracking-[.2em] text-indigo-300">Join your community</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white">Create your account<span className="text-indigo-400">.</span></h1>
+        <p className="mt-2 text-sm leading-6 text-slate-400">Create a citizen account to report issues and stay informed about their progress.</p>
+        <form onSubmit={handleRegister} className="mt-6">
+          <label className="auth-label" htmlFor="register-name">Full name</label>
+          <div className="relative"><User size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"/><input id="register-name" name="name" placeholder="Enter your full name" value={form.name} onChange={handleChange} required autoComplete="name" className="field pl-10"/></div>
+          <label className="auth-label" htmlFor="register-email">Email address</label>
+          <div className="relative"><Mail size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"/><input id="register-email" type="email" name="email" placeholder="you@example.com" value={form.email} onChange={handleChange} required autoComplete="email" className="field pl-10"/></div>
+          <label className="auth-label" htmlFor="register-phone">Mobile number</label>
+          <div className="relative"><Phone size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"/><input id="register-phone" type="tel" name="phone" placeholder="Enter mobile number" value={form.phone} onChange={handleChange} required autoComplete="tel" className="field pl-10"/></div>
+          <div className="grid gap-1 sm:grid-cols-2 sm:gap-3">
+            <div><label className="auth-label" htmlFor="register-password">Password</label><div className="relative"><Lock size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"/><input id="register-password" type="password" name="password" placeholder="Minimum 8 characters" value={form.password} onChange={handleChange} required minLength={8} autoComplete="new-password" className="field pl-10"/></div></div>
+            <div><label className="auth-label" htmlFor="register-confirm">Confirm password</label><div className="relative"><Lock size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"/><input id="register-confirm" type="password" name="confirmPassword" placeholder="Re-enter password" value={form.confirmPassword} onChange={handleChange} required autoComplete="new-password" className="field pl-10"/></div></div>
           </div>
-
-          <label>Email Address</label>
-          <div className="register-input">
-            <Mail size={18} />
-            <input
-              type="email"
-              name="email"
-              placeholder="you@example.com"
-              value={form.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <label>Mobile Number</label>
-          <div className="register-input">
-            <Phone size={18} />
-            <input
-              type="tel"
-              name="phone"
-              placeholder="Enter mobile number"
-              value={form.phone}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <label>Password</label>
-          <div className="register-input">
-            <Lock size={18} />
-            <input
-              type="password"
-              name="password"
-              placeholder="Minimum 8 characters"
-              value={form.password}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <label>Confirm Password</label>
-          <div className="register-input">
-            <Lock size={18} />
-            <input
-              type="password"
-              name="confirmPassword"
-              placeholder="Re-enter password"
-              value={form.confirmPassword}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          {error && <p className="register-message">{error}</p>}
-
-          <button type="submit" disabled={loading}>
-            {loading ? "Creating Account..." : "Create Account"}
-          </button>
+          {error && <p role="status" className="mt-4 rounded-xl border border-rose-400/20 bg-rose-400/[0.08] px-3 py-2.5 text-xs text-rose-200">{error}</p>}
+          <button type="submit" disabled={loading} className="btn-primary mt-6 w-full py-3 disabled:opacity-50">{loading?"Creating account...":"Create citizen account"}</button>
         </form>
-
-        <p className="register-login">
-          Already have an account? <Link to="/login">Sign In</Link>
-        </p>
-      </div>
+        <div className="my-6 border-t border-white/[0.08]"/>
+        <p className="text-center text-xs text-slate-500">Already registered? <Link to="/login" className="font-semibold text-indigo-300 hover:text-indigo-200">Sign in</Link></p>
+        <p className="mt-6 text-center text-[10px] text-slate-600">By registering, you agree to use CivicLens responsibly and provide accurate issue details.</p>
+      </section>
     </main>
   );
 }
