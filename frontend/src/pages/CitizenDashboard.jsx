@@ -316,7 +316,7 @@ const { error: insertError } = await supabase
               <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Make your city better<span className="text-indigo-400">.</span></h1>
               <p className="mt-2 max-w-xl text-sm leading-6 text-slate-400">Report local issues, add evidence and follow progress as your community works toward a solution.</p>
             </div>
-            <div className="flex items-center gap-2 text-xs text-slate-500"><Activity size={15} className="text-emerald-400}/> Your reports are private to your account</div>
+            <div className="flex items-center gap-2 text-xs text-slate-500"><Activity size={15} className="text-emerald-400"/> Your reports are private to your account</div>
           </section>
 
           <section className="mb-8 grid gap-4 sm:grid-cols-3">
