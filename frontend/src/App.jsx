@@ -139,77 +139,24 @@ function Logo() {
 
 function Navbar() {
   const [open, setOpen] = useState(false);
-
-  const links = [
-    ["Home", "#home"],
-    ["Features", "#features"],
-    ["How it works", "#workflow"],
-    ["Technology", "#technology"],
-  ];
-
+  const links = [["Home","#home"],["Features","#features"],["How it works","#workflow"],["Technology","#technology"]];
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-white/[0.06] bg-[#080b14]/85 backdrop-blur-xl">
-      <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 lg:px-8">
+    <header className="fixed top-0 z-50 w-full border-b border-white/[0.07] bg-[#080b14]/80 backdrop-blur-2xl">
+      <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-8">
         <Logo />
-
         <div className="hidden items-center gap-8 md:flex">
-          {links.map(([label, href]) => (
-            <a
-              key={label}
-              href={href}
-              className="text-sm text-slate-400 transition hover:text-white"
-            >
-              {label}
-            </a>
-          ))}
+          {links.map(([label, href]) => <a key={label} href={href} className="text-[13px] font-medium text-slate-400 transition-colors hover:text-white">{label}</a>)}
         </div>
-
         <div className="hidden items-center gap-3 md:flex">
-          <a
-            href="#dashboard"
-            className="rounded-lg px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:text-white"
-          >
-            Explore Dashboard
-          </a>
-          <a
-            href="/login"
-            className="flex items-center gap-2 rounded-lg bg-indigo-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-400"
-          >
-            Get Started <ArrowUpRight size={16} />
-          </a>
+          <a href="#dashboard" className="rounded-xl px-4 py-2.5 text-[13px] font-medium text-slate-300 transition hover:bg-white/[0.05] hover:text-white">Explore platform</a>
+          <a href="/login" className="btn-primary text-[13px]">Open CivicLens <ArrowUpRight size={15}/></a>
         </div>
-
-        <button
-          className="rounded-lg border border-white/10 p-2 text-white md:hidden"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle navigation"
-          aria-expanded={open}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <button className="btn-secondary p-2 md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle navigation" aria-expanded={open}>{open ? <X size={19}/> : <Menu size={19}/>}</button>
       </nav>
-
-      {open && (
-        <div className="border-t border-white/10 bg-[#0c1020] px-5 py-5 md:hidden">
-          {links.map(([label, href]) => (
-            <a
-              key={label}
-              href={href}
-              onClick={() => setOpen(false)}
-              className="block border-b border-white/5 py-3 text-sm text-slate-300"
-            >
-              {label}
-            </a>
-          ))}
-          <a
-            href="/login"
-            onClick={() => setOpen(false)}
-            className="mt-4 block rounded-lg bg-indigo-500 px-4 py-3 text-center font-semibold text-white"
-          >
-            Get Started
-          </a>
-        </div>
-      )}
+      {open && <div className="border-t border-white/[0.08] bg-[#0b1020] px-5 py-4 md:hidden animate-enter">
+        {links.map(([label,href]) => <a key={label} href={href} onClick={()=>setOpen(false)} className="block border-b border-white/[0.06] py-3 text-sm text-slate-300">{label}</a>)}
+        <a href="/login" onClick={()=>setOpen(false)} className="btn-primary mt-4 w-full">Get started <ArrowRight size={16}/></a>
+      </div>}
     </header>
   );
 }
