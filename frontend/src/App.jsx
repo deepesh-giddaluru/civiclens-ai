@@ -35,17 +35,17 @@ const CURRENT_YEAR = new Date().getFullYear();
 const features = [
   {
     icon: ScanSearch,
-    title: "AI Issue Detection",
+    title: "AI-Assisted Assessment",
     description:
-      "Analyze civic infrastructure images using computer vision to identify potholes, garbage and damaged roads.",
+      "Assess a citizen's written complaint and return an AI-assisted issue summary, priority suggestion and practical next steps.",
     color: "text-indigo-400",
     bg: "bg-indigo-500/10",
   },
   {
     icon: MapPin,
-    title: "Intelligent Mapping",
+    title: "GPS Location Capture",
     description:
-      "Visualize reported civic issues on an interactive map with location-based monitoring.",
+      "Capture GPS coordinates and open a reported issue's location in Google Maps for review.",
     color: "text-cyan-400",
     bg: "bg-cyan-500/10",
   },
@@ -53,7 +53,7 @@ const features = [
     icon: ShieldCheck,
     title: "Smart Prioritization",
     description:
-      "Classify issues according to their severity and help administrators prioritize important complaints.",
+      "Give administrators a suggested priority while keeping final review and status decisions in human hands.",
     color: "text-emerald-400",
     bg: "bg-emerald-500/10",
   },
@@ -61,23 +61,23 @@ const features = [
     icon: Activity,
     title: "Real-time Tracking",
     description:
-      "Monitor complaint progress from initial submission to resolution through a unified dashboard.",
+      "Let citizens follow report status as administrators review, update and resolve submitted issues.",
     color: "text-purple-400",
     bg: "bg-purple-500/10",
   },
   {
     icon: BarChart3,
-    title: "Advanced Analytics",
+    title: "Operations Overview",
     description:
-      "Understand issue distribution, resolution trends and civic infrastructure performance.",
+      "Review report totals and status counts in a focused operations dashboard.",
     color: "text-orange-400",
     bg: "bg-orange-500/10",
   },
   {
     icon: BrainCircuit,
-    title: "AI-Powered Insights",
+    title: "AI-Assisted Insights",
     description:
-      "Transform detected issues into useful information for smarter civic decision-making.",
+      "Summarize complaint context and recommended follow-up actions to support informed civic review.",
     color: "text-pink-400",
     bg: "bg-pink-500/10",
   },
@@ -85,11 +85,11 @@ const features = [
 
 const technologies = [
   { name: "React", detail: "Frontend", icon: "⚛️" },
-  { name: "Python", detail: "AI Backend", icon: "🐍" },
-  { name: "FastAPI", detail: "REST APIs", icon: "⚡" },
-  { name: "YOLO", detail: "Computer Vision", icon: "👁️" },
-  { name: "Supabase", detail: "Database", icon: "🟢" },
-  { name: "Leaflet", detail: "Mapping", icon: "🗺️" },
+  { name: "Vite", detail: "Build tooling", icon: "⚡" },
+  { name: "Node.js", detail: "Runtime", icon: "🟢" },
+  { name: "Express", detail: "Backend API", icon: "🚀" },
+  { name: "Supabase", detail: "Auth & database", icon: "🟩" },
+  { name: "OpenAI API", detail: "AI analysis", icon: "✳️" },
 ];
 
 const reports = [
@@ -139,77 +139,24 @@ function Logo() {
 
 function Navbar() {
   const [open, setOpen] = useState(false);
-
-  const links = [
-    ["Home", "#home"],
-    ["Features", "#features"],
-    ["How it works", "#workflow"],
-    ["Technology", "#technology"],
-  ];
-
+  const links = [["Home","#home"],["Features","#features"],["How it works","#workflow"],["Technology","#technology"]];
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-white/[0.06] bg-[#080b14]/85 backdrop-blur-xl">
-      <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 lg:px-8">
+    <header className="fixed top-0 z-50 w-full border-b border-white/[0.07] bg-[#080b14]/80 backdrop-blur-2xl">
+      <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-8">
         <Logo />
-
         <div className="hidden items-center gap-8 md:flex">
-          {links.map(([label, href]) => (
-            <a
-              key={label}
-              href={href}
-              className="text-sm text-slate-400 transition hover:text-white"
-            >
-              {label}
-            </a>
-          ))}
+          {links.map(([label, href]) => <a key={label} href={href} className="text-[13px] font-medium text-slate-400 transition-colors hover:text-white">{label}</a>)}
         </div>
-
         <div className="hidden items-center gap-3 md:flex">
-          <a
-            href="#dashboard"
-            className="rounded-lg px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:text-white"
-          >
-            Explore Dashboard
-          </a>
-          <a
-            href="/login"
-            className="flex items-center gap-2 rounded-lg bg-indigo-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-400"
-          >
-            Get Started <ArrowUpRight size={16} />
-          </a>
+          <a href="#dashboard" className="rounded-xl px-4 py-2.5 text-[13px] font-medium text-slate-300 transition hover:bg-white/[0.05] hover:text-white">Explore platform</a>
+          <a href="/login" className="btn-primary text-[13px]">Open CivicLens <ArrowUpRight size={15}/></a>
         </div>
-
-        <button
-          className="rounded-lg border border-white/10 p-2 text-white md:hidden"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle navigation"
-          aria-expanded={open}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <button className="btn-secondary p-2 md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle navigation" aria-expanded={open}>{open ? <X size={19}/> : <Menu size={19}/>}</button>
       </nav>
-
-      {open && (
-        <div className="border-t border-white/10 bg-[#0c1020] px-5 py-5 md:hidden">
-          {links.map(([label, href]) => (
-            <a
-              key={label}
-              href={href}
-              onClick={() => setOpen(false)}
-              className="block border-b border-white/5 py-3 text-sm text-slate-300"
-            >
-              {label}
-            </a>
-          ))}
-          <a
-            href="/login"
-            onClick={() => setOpen(false)}
-            className="mt-4 block rounded-lg bg-indigo-500 px-4 py-3 text-center font-semibold text-white"
-          >
-            Get Started
-          </a>
-        </div>
-      )}
+      {open && <div className="border-t border-white/[0.08] bg-[#0b1020] px-5 py-4 md:hidden animate-enter">
+        {links.map(([label,href]) => <a key={label} href={href} onClick={()=>setOpen(false)} className="block border-b border-white/[0.06] py-3 text-sm text-slate-300">{label}</a>)}
+        <a href="/login" onClick={()=>setOpen(false)} className="btn-primary mt-4 w-full">Get started <ArrowRight size={16}/></a>
+      </div>}
     </header>
   );
 }
@@ -221,7 +168,7 @@ function DashboardPreview() {
 
   const stats = [
     { label: "Total Reports", value: "1,284", change: "+12.8%", icon: Activity },
-    { label: "Issues Detected", value: "846", change: "+8.4%", icon: ScanSearch },
+    { label: "AI-Assisted Reviews", value: "846", change: "Illustrative", icon: ScanSearch },
     { label: "Resolved Issues", value: "972", change: "+16.2%", icon: CheckCircle2 },
   ];
 
@@ -299,7 +246,7 @@ function DashboardPreview() {
             <div className="rounded-xl border border-white/[0.07] bg-[#0c1220] p-4">
               <div className="mb-4 flex items-center justify-between">
                 <span className="text-xs font-semibold text-white">
-                  City Issue Distribution
+                  Location-aware reporting
                 </span>
                 <MapPin size={15} className="text-indigo-400" />
               </div>
@@ -343,7 +290,7 @@ function DashboardPreview() {
                 </svg>
                 <div className="absolute bottom-3 left-3 rounded-lg border border-white/10 bg-[#080b14]/90 px-3 py-2">
                   <p className="text-[9px] text-slate-500">MAP VIEW</p>
-                  <p className="text-xs font-semibold text-white">City Overview</p>
+                  <p className="text-xs font-semibold text-white">Location preview</p>
                 </div>
               </div>
 
@@ -493,64 +440,96 @@ function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden px-5 pb-24 pt-40 lg:px-8 lg:pt-48"
+      className="relative isolate overflow-hidden px-5 pb-16 pt-32 sm:pt-36 lg:px-8 lg:pb-24 lg:pt-40"
     >
-      <div className="hero-grid absolute inset-0 pointer-events-none" />
-      <div className="pointer-events-none absolute left-1/2 top-28 h-96 w-96 -translate-x-1/2 rounded-full bg-indigo-600/15 blur-[130px]" />
+      <div className="hero-grid pointer-events-none absolute inset-0 -z-20" />
+      <div className="pointer-events-none absolute -left-40 top-24 -z-10 h-[420px] w-[420px] rounded-full bg-indigo-600/15 blur-[140px]" />
+      <div className="pointer-events-none absolute -right-40 top-44 -z-10 h-[460px] w-[460px] rounded-full bg-cyan-500/[0.08] blur-[150px]" />
 
-      <div className="relative mx-auto max-w-7xl">
-        <div className="mx-auto max-w-4xl text-center">
-          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-indigo-400/20 bg-indigo-400/[0.08] px-4 py-2 text-xs font-medium text-indigo-300">
-            <Sparkles size={14} />
-            The future of smarter civic infrastructure
-            <ChevronRight size={14} />
+      <div className="mx-auto grid max-w-7xl items-center gap-12 xl:grid-cols-[0.86fr_1.14fr] xl:gap-10">
+        <div className="animate-enter max-w-2xl">
+          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-indigo-400/20 bg-indigo-400/[0.08] px-3.5 py-2 text-[11px] font-semibold text-indigo-200">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 pulse-dot" />
+            CIVIC REPORTING, REIMAGINED
+            <ChevronRight size={13} />
           </div>
 
-          <h1 className="text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-6xl lg:text-7xl">
-            Building Smarter Cities
-            <br />
-            with <span className="gradient-text">Artificial Intelligence.</span>
+          <h1 className="max-w-[760px] text-[2.7rem] font-semibold leading-[1.08] tracking-[-0.045em] text-white sm:text-6xl lg:text-[4.25rem]">
+            Give every civic issue
+            <span className="mt-1 block gradient-text">a path to resolution.</span>
           </h1>
 
-          <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">
-            Detect civic infrastructure issues, monitor urban problems and
-            transform real-world images into actionable insights with
-            intelligent computer vision.
+          <p className="mt-7 max-w-xl text-sm leading-7 text-slate-400 sm:text-base sm:leading-8">
+            A shared workspace for citizens and civic teams. Submit a local issue with its location and photo, get AI-assisted assessment, and follow progress through resolution.
           </p>
 
-          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
-              href="#features"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-500 px-7 py-4 text-sm font-semibold text-white shadow-xl shadow-indigo-500/20 transition hover:-translate-y-1 hover:bg-indigo-400"
+              href="/login"
+              className="btn-primary min-h-12 px-6 text-sm"
             >
-              Explore the Platform <ArrowRight size={17} />
+              Report an issue <ArrowRight size={17} />
             </a>
             <a
               href="#workflow"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-7 py-4 text-sm font-semibold text-slate-200 transition hover:bg-white/[0.08]"
+              className="btn-secondary min-h-12 px-6 text-sm"
             >
-              Discover How It Works
+              See how it works <ChevronRight size={16} />
             </a>
           </div>
 
-          <div className="mt-9 flex flex-wrap justify-center gap-x-7 gap-y-3 text-xs text-slate-500">
-            <span className="flex items-center gap-2">
-              <CheckCircle2 size={14} className="text-emerald-400" />
-              AI-powered detection
-            </span>
-            <span className="flex items-center gap-2">
-              <CheckCircle2 size={14} className="text-emerald-400" />
-              Location intelligence
-            </span>
-            <span className="flex items-center gap-2">
-              <CheckCircle2 size={14} className="text-emerald-400" />
-              Smart issue tracking
-            </span>
+          <div className="mt-9 grid max-w-xl gap-3 border-t border-white/[0.08] pt-6 sm:grid-cols-3">
+            {[
+              { icon: Camera, title: "Add evidence", detail: "Photo and description" },
+              { icon: MapPin, title: "Pin the place", detail: "GPS coordinates" },
+              { icon: Activity, title: "Follow progress", detail: "Status updates" },
+            ].map((item) => (
+              <div key={item.title} className="flex items-start gap-2.5">
+                <span className="mt-0.5 rounded-lg bg-white/[0.05] p-2 text-indigo-300">
+                  <item.icon size={15} />
+                </span>
+                <span>
+                  <span className="block text-xs font-semibold text-slate-200">{item.title}</span>
+                  <span className="mt-1 block text-[10px] text-slate-500">{item.detail}</span>
+                </span>
+              </div>
+            ))}
           </div>
         </div>
 
-        <div className="float-animation mx-auto mt-20 max-w-5xl">
-          <DashboardPreview />
+        <div className="relative animate-enter xl:pl-2" style={{ animationDelay: "120ms" }}>
+          <div className="pointer-events-none absolute -inset-8 -z-10 rounded-[36px] bg-gradient-to-br from-indigo-500/15 via-transparent to-cyan-400/10 blur-2xl" />
+          <div className="mb-3 flex items-center justify-between px-1">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[.2em] text-slate-500">Inside CivicLens</p>
+              <p className="mt-1 text-xs font-semibold text-slate-300">Civic operations overview</p>
+            </div>
+            <span className="rounded-full border border-white/10 bg-white/[0.035] px-3 py-1.5 text-[10px] text-slate-400">
+              Product preview
+            </span>
+          </div>
+          <div className="rounded-[22px] border border-white/[0.12] bg-[#0d1424]/80 p-1.5 shadow-[0_30px_100px_rgba(0,0,0,.5)] sm:p-2">
+            <DashboardPreview />
+          </div>
+          <div className="pointer-events-none absolute -bottom-5 -left-3 hidden rounded-xl border border-emerald-400/20 bg-[#0c1720]/95 px-4 py-3 shadow-xl shadow-black/30 sm:block">
+            <div className="flex items-center gap-2 text-[11px] font-semibold text-emerald-300">
+              <CheckCircle2 size={14} /> Track every update
+            </div>
+            <p className="mt-1 text-[10px] text-slate-500">From report to resolution</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto mt-20 max-w-7xl border-y border-white/[0.07] py-5">
+        <div className="flex flex-col gap-3 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
+          <p className="text-xs font-semibold text-slate-400">One connected civic workflow</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[10px] font-medium uppercase tracking-[.12em] text-slate-500 sm:justify-end">
+            <span>01 <b className="ml-1.5 text-slate-300">Report</b></span>
+            <ArrowRight size={12} className="text-indigo-400"/>
+            <span>02 <b className="ml-1.5 text-slate-300">Assess</b></span>
+            <ArrowRight size={12} className="text-indigo-400"/>
+            <span>03 <b className="ml-1.5 text-slate-300">Resolve</b></span>
+          </div>
         </div>
       </div>
     </section>
@@ -570,8 +549,8 @@ function Features() {
             <span className="gradient-text"> smarter cities.</span>
           </h2>
           <p className="mt-5 leading-7 text-slate-400">
-            A unified digital ecosystem that connects AI detection,
-            infrastructure monitoring and intelligent civic management.
+            A focused toolkit for reporting civic issues, assessing submissions
+            and keeping citizens and administrators aligned.
           </p>
         </div>
 
@@ -612,19 +591,19 @@ function Workflow() {
       number: "01",
       icon: Camera,
       title: "Capture an Issue",
-      description: "Citizens upload an image of a civic infrastructure problem.",
+      description: "Citizens describe the issue, add a location and optionally attach a photo.",
     },
     {
       number: "02",
       icon: BrainCircuit,
       title: "AI Analysis",
-      description: "Computer vision analyzes the image and identifies the issue.",
+      description: "The report details are assessed by the configured AI service, with a fallback when it is unavailable.",
     },
     {
       number: "03",
       icon: MapPin,
       title: "Smart Classification",
-      description: "The issue is categorized, prioritized and associated with a location.",
+      description: "The submitted report is stored with its location and a suggested priority for administrator review.",
     },
     {
       number: "04",
@@ -642,7 +621,7 @@ function Workflow() {
             Simple Workflow
           </p>
           <h2 className="mt-5 text-3xl font-bold text-white sm:text-5xl">
-            From image to <span className="gradient-text">action.</span>
+            From report to <span className="gradient-text">resolution.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-slate-400">
             A straightforward workflow connects citizens, artificial
@@ -723,8 +702,7 @@ function Contact() {
             Let's build a smarter tomorrow.
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-slate-400">
-            Discover how artificial intelligence can transform the way civic
-            infrastructure issues are identified, monitored and managed.
+            See how a shared reporting workflow can help citizens and administrators document, review and track local infrastructure issues.
           </p>
           <a
             href="#home"
