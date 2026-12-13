@@ -11,6 +11,10 @@ import {
   Clock,
   CheckCircle2,
   AlertCircle,
+  Mic,
+  Square,
+  Languages,
+  Sparkles,
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
 
@@ -37,6 +41,19 @@ const [gettingLocation, setGettingLocation] = useState(false);
     location_text: "",
     image: null,
   });
+
+
+  // Voice and multilingual NLP state
+  const [sourceLanguage, setSourceLanguage] = useState("auto");
+  const [targetLanguage, setTargetLanguage] = useState("English");
+  const [recording, setRecording] = useState(false);
+  const [transcribing, setTranscribing] = useState(false);
+  const [analyzing, setAnalyzing] = useState(false);
+  const [nlpResult, setNlpResult] = useState(null);
+  const [nlpError, setNlpError] = useState("");
+  const [mediaRecorder, setMediaRecorder] = useState(null);
+  const [speechRecognition, setSpeechRecognition] = useState(null);
+
 
   useEffect(() => {
     loadDashboard();
@@ -136,6 +153,126 @@ const [gettingLocation, setGettingLocation] = useState(false);
   );
 }
 
+
+  const NLP_API = import.meta.env.VITE_API_BASE_URL ||
+    "https://civiclens-ai-backend-ejws.onrender.com";
+
+  
+
+
+function startVoiceRecording() {
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    setNlpError("Please use Google Chrome for voice input.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+
+  const languageMap = {
+    auto: "en-IN",
+    te: "te-IN",
+    telugu: "te-IN",
+    hi: "hi-IN",
+    hindi: "hi-IN",
+    en: "en-IN",
+    english: "en-IN",
+  };
+
+  recognition.lang =
+    languageMap[String(sourceLanguage).toLowerCase()] || "en-IN";
+
+  recognition.continuous = false;
+  recognition.interimResults = true;
+
+  recognition.onstart = () => {
+    setRecording(true);
+    setNlpError("");
+    setMessage("Listening... Speak your complaint.");
+  };
+
+  recognition.onresult = (event) => {
+    let transcript = "";
+
+    for (let i = 0; i < event.results.length; i++) {
+      transcript += event.results[i][0].transcript + " ";
+    }
+
+    transcript = transcript.trim();
+
+    if (transcript) {
+      setForm((current) => ({
+        ...current,
+        description: transcript,
+      }));
+    }
+  };
+
+  recognition.onerror = (event) => {
+    setRecording(false);
+    setNlpError("Voice recognition error: " + event.error);
+  };
+
+  recognition.onend = () => {
+    setRecording(false);
+    setMessage("Voice input completed. Review your complaint.");
+  };
+
+  try {
+    recognition.start();
+  } catch (error) {
+    setRecording(false);
+    setNlpError(error.message);
+  }
+}
+
+
+
+function stopVoiceRecording() {
+  if (speechRecognition) {
+    speechRecognition.stop();
+  }
+
+  setRecording(false);
+}
+
+
+
+  async function runNlpAnalysis() {
+    if (!form.description.trim()) {
+      setNlpError("Enter or record a complaint before analysis.");
+      return;
+    }
+    setAnalyzing(true);
+    setNlpError("");
+    setNlpResult(null);
+    try {
+      const response = await fetch(`${NLP_API}/api/nlp/analyze`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: form.description.trim(),
+          issue_type: form.issue_type,
+          originalLanguage: sourceLanguage,
+          targetLanguage
+        })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "NLP analysis failed.");
+      setNlpResult(data);
+      if (data.translatedText) {
+        setMessage("Analysis complete. Review the translation and results before submitting.");
+      }
+    } catch (error) {
+      setNlpError(error.message || "Unable to analyze this complaint.");
+    } finally {
+      setAnalyzing(false);
+    }
+  }
+
   async function handleSubmit(e) { 
     e.preventDefault();
 
@@ -181,41 +318,32 @@ console.log(
   gpsLocation.longitude
 );
 
-let aiPriority = "Medium";
-let aiAnalysis = "";
-
-try {
-  const aiResponse = await fetch("https://civiclens-ai-backend-ejws.onrender.com/api/ai/analyze", {
+let result = nlpResult;
+if (!result) {
+  const nlpResponse = await fetch(`${NLP_API}/api/nlp/analyze`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
+      text: form.description.trim(),
       issue_type: form.issue_type,
-      description: form.description.trim(),
-      location: form.location_text.trim(),
+      originalLanguage: sourceLanguage,
+      targetLanguage
     }),
   });
-
-  const aiData = await aiResponse.json();
-
-  if (!aiResponse.ok) {
-    throw new Error(aiData.error || "AI analysis failed");
-  }
-
-  aiAnalysis = aiData.analysis || "";
-
-  const priorityMatch = aiAnalysis.match(/\b(High|Medium|Low)\b/i);
-
-  if (priorityMatch) {
-    aiPriority =
-      priorityMatch[0].charAt(0).toUpperCase() +
-      priorityMatch[0].slice(1).toLowerCase();
-  }
-} catch (aiError) {
-  console.error("AI analysis error:", aiError);
+  const nlpData = await nlpResponse.json();
+  if (!nlpResponse.ok) throw new Error(nlpData.error || "NLP analysis failed.");
+  result = nlpData;
 }
-
+const aiPriority = result.priority || "Medium";
+const aiAnalysis = [
+  `Category: ${result.category || form.issue_type}`,
+  `Classification confidence: ${Math.round((result.classificationConfidence || 0) * 100)}%`,
+  `Severity distribution: Low ${Math.round((result.severity?.low || 0) * 100)}%, Medium ${Math.round((result.severity?.medium || 0) * 100)}%, High ${Math.round((result.severity?.high || 0) * 100)}%`,
+  `Translated text: ${result.translatedText || form.description.trim()}`,
+  `Summary: ${result.summary || ""}`,
+  `Recommended actions: ${(result.recommendedActions || []).join("; ")}`,
+  `Analysis source: ${result.analysisSource || "unknown"}`
+].filter(Boolean).join("\n");
 const { error: insertError } = await supabase
   .from("reports")
   .insert({
@@ -243,6 +371,7 @@ const { error: insertError } = await supabase
         location_text: "",
         image: null,
       });
+      setNlpResult(null);
 
       const fileInput = document.getElementById("report-image");
       if (fileInput) fileInput.value = "";
@@ -357,6 +486,82 @@ const { error: insertError } = await supabase
                   <option>Drainage Problem</option>
                   <option>Other</option>
                 </select>
+              </div>
+
+              <div className="rounded-xl border border-indigo-400/20 bg-indigo-500/[0.06] p-4">
+                <div className="mb-3 flex items-center gap-2">
+                  <Sparkles size={18} className="text-indigo-300" />
+                  <div>
+                    <p className="font-semibold text-white">Voice & multilingual NLP</p>
+                    <p className="text-xs text-slate-400">Speak or type, translate, then analyze the complaint.</p>
+                  </div>
+                </div>
+                <div className="mb-3 grid gap-3 sm:grid-cols-2">
+                  <label className="text-xs text-slate-300">
+                    Spoken language
+                    <select value={sourceLanguage} onChange={e=>setSourceLanguage(e.target.value)}
+                      className="mt-1 w-full rounded-lg border border-white/10 bg-[#101827] p-2.5 text-sm text-white">
+                      <option value="auto">Auto detect</option>
+                      <option value="te">Telugu</option>
+                      <option value="hi">Hindi</option>
+                      <option value="en">English</option>
+                    </select>
+                  </label>
+                  <label className="text-xs text-slate-300">
+                    Translate into
+                    <select value={targetLanguage} onChange={e=>setTargetLanguage(e.target.value)}
+                      className="mt-1 w-full rounded-lg border border-white/10 bg-[#101827] p-2.5 text-sm text-white">
+                      <option>English</option><option>Telugu</option><option>Hindi</option>
+                    </select>
+                  </label>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {!recording ? (
+                    <button type="button" onClick={startVoiceRecording} disabled={transcribing || submitting}
+                      className="inline-flex items-center gap-2 rounded-lg border border-indigo-300/30 bg-indigo-500/15 px-3 py-2 text-sm text-indigo-200 hover:bg-indigo-500/25 disabled:opacity-50">
+                      <Mic size={16}/>{transcribing ? "Transcribing..." : "Record complaint"}
+                    </button>
+                  ) : (
+                    <button type="button" onClick={stopVoiceRecording}
+                      className="inline-flex items-center gap-2 rounded-lg bg-red-500 px-3 py-2 text-sm font-semibold text-white">
+                      <Square size={14}/> Stop recording
+                    </button>
+                  )}
+                  <button type="button" onClick={runNlpAnalysis} disabled={analyzing || transcribing || submitting}
+                    className="inline-flex items-center gap-2 rounded-lg bg-indigo-500 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-400 disabled:opacity-50">
+                    <Languages size={16}/>{analyzing ? "Analyzing..." : "Translate & analyze"}
+                  </button>
+                </div>
+                {nlpError && <p className="mt-2 text-xs text-red-300">{nlpError}</p>}
+                {nlpResult && (
+                  <div className="mt-4 space-y-3 rounded-lg border border-white/10 bg-[#0b1220] p-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-sm font-semibold text-white">NLP analysis</p>
+                      <span className="rounded-full bg-emerald-400/10 px-2 py-1 text-xs text-emerald-300">{nlpResult.priority} priority</span>
+                    </div>
+                    <p className="text-xs text-slate-300">Category: {nlpResult.category}</p>
+                    <div>
+                      <div className="mb-1 flex justify-between text-xs"><span>Classification confidence</span><b>{Math.round((nlpResult.classificationConfidence || 0)*100)}%</b></div>
+                      <div className="h-2 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-cyan-400" style={{width:`${Math.max(0,Math.min(100,(nlpResult.classificationConfidence||0)*100))}%`}}/></div>
+                    </div>
+                    <p className="text-xs font-semibold text-slate-200">Severity distribution</p>
+                    {["low","medium","high"].map(level => (
+                      <div key={level}>
+                        <div className="mb-1 flex justify-between text-xs capitalize text-slate-300"><span>{level}</span><b>{Math.round((nlpResult.severity?.[level] || 0)*100)}%</b></div>
+                        <div className="h-2 overflow-hidden rounded-full bg-white/10"><div className={`h-full rounded-full ${level==="high"?"bg-red-400":level==="medium"?"bg-amber-400":"bg-emerald-400"}`} style={{width:`${Math.max(0,Math.min(100,(nlpResult.severity?.[level]||0)*100))}%`}}/></div>
+                      </div>
+                    ))}
+                    <div className="border-t border-white/10 pt-2">
+                      <p className="text-xs font-semibold text-slate-200">Translated complaint</p>
+                      <p className="mt-1 text-xs text-slate-300">{nlpResult.translatedText}</p>
+                    </div>
+                    {nlpResult.recommendedActions?.length > 0 && <div>
+                      <p className="text-xs font-semibold text-slate-200">Recommended actions</p>
+                      <ul className="mt-1 list-disc pl-4 text-xs text-slate-300">{nlpResult.recommendedActions.map((a,i)=><li key={i}>{a}</li>)}</ul>
+                    </div>}
+                    <p className="text-[10px] text-slate-500">{nlpResult.confidenceNote} · {nlpResult.analysisSource}</p>
+                  </div>
+                )}
               </div>
 
               <div>
