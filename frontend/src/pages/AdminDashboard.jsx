@@ -11,7 +11,6 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
-import SavedAIAnalysis from "../components/SavedAIAnalysis";
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
@@ -265,7 +264,18 @@ async function fetchReports() {
                       <p className="mt-3 text-sm text-slate-300">
                         {report.description}
                       </p>
-                      <SavedAIAnalysis value={report.ai_analysis} />
+                      {/* AI Analysis */}
+{report.ai_analysis && (
+  <div className="mt-3 rounded-lg border border-blue-400/30 bg-blue-500/10 p-3">
+    <p className="text-sm font-semibold text-blue-300">
+      AI Analysis
+    </p>
+
+    <p className="mt-1 text-sm text-slate-200 whitespace-pre-line">
+      {report.ai_analysis}
+    </p>
+  </div>
+)}
  {report.image_url && (
   <img
     src={report.image_url}

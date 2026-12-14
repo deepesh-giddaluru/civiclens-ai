@@ -17,7 +17,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
-import SavedAIAnalysis from "../components/SavedAIAnalysis";
 
 export default function CitizenDashboard() {
   const navigate = useNavigate();
@@ -42,6 +41,19 @@ const [gettingLocation, setGettingLocation] = useState(false);
     location_text: "",
     image: null,
   });
+
+
+  // Voice and multilingual NLP state
+  const [sourceLanguage, setSourceLanguage] = useState("auto");
+  const [targetLanguage, setTargetLanguage] = useState("English");
+  const [recording, setRecording] = useState(false);
+  const [transcribing, setTranscribing] = useState(false);
+  const [analyzing, setAnalyzing] = useState(false);
+  const [nlpResult, setNlpResult] = useState(null);
+  const [nlpError, setNlpError] = useState("");
+  const [mediaRecorder, setMediaRecorder] = useState(null);
+  const [speechRecognition, setSpeechRecognition] = useState(null);
+
 
   useEffect(() => {
     loadDashboard();
@@ -145,62 +157,89 @@ const [gettingLocation, setGettingLocation] = useState(false);
   const NLP_API = import.meta.env.VITE_API_BASE_URL ||
     "https://civiclens-ai-backend-ejws.onrender.com";
 
-  async function startVoiceRecording() {
-    try {
-      if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
-        throw new Error("Voice recording is not supported in this browser.");
-      }
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const recorder = new MediaRecorder(stream);
-      const chunks = [];
-      recorder.ondataavailable = (event) => {
-        if (event.data.size) chunks.push(event.data);
-      };
-      recorder.onstop = async () => {
-        stream.getTracks().forEach(track => track.stop());
-        const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
-        if (blob.size > 10 * 1024 * 1024) {
-          setNlpError("Recording is larger than 10 MB. Please record a shorter complaint.");
-          return;
-        }
-        setTranscribing(true);
-        setNlpError("");
-        try {
-          const base64 = await new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onloadend = () => resolve(String(reader.result).split(",")[1]);
-            reader.onerror = reject;
-            reader.readAsDataURL(blob);
-          });
-          const response = await fetch(`${NLP_API}/api/nlp/transcribe`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ audioBase64: base64, mimeType: blob.type, language: sourceLanguage })
-          });
-          const data = await response.json();
-          if (!response.ok) throw new Error(data.error || "Transcription failed.");
-          setForm(current => ({ ...current, description: data.text || current.description }));
-          setNlpResult(null);
-          setMessage("Voice transcribed. Review the text, then run AI analysis.");
-        } catch (error) {
-          setNlpError(error.message || "Voice transcription failed.");
-        } finally {
-          setTranscribing(false);
-        }
-      };
-      recorder.start();
-      setMediaRecorder(recorder);
-      setRecording(true);
-    } catch (error) {
-      setNlpError(error.message || "Microphone access was not available.");
-    }
+  
+
+
+function startVoiceRecording() {
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    setNlpError("Please use Google Chrome for voice input.");
+    return;
   }
 
-  function stopVoiceRecording() {
-    if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+  const recognition = new SpeechRecognition();
+
+  const languageMap = {
+    auto: "en-IN",
+    te: "te-IN",
+    telugu: "te-IN",
+    hi: "hi-IN",
+    hindi: "hi-IN",
+    en: "en-IN",
+    english: "en-IN",
+  };
+
+  recognition.lang =
+    languageMap[String(sourceLanguage).toLowerCase()] || "en-IN";
+
+  recognition.continuous = false;
+  recognition.interimResults = true;
+
+  recognition.onstart = () => {
+    setRecording(true);
+    setNlpError("");
+    setMessage("Listening... Speak your complaint.");
+  };
+
+  recognition.onresult = (event) => {
+    let transcript = "";
+
+    for (let i = 0; i < event.results.length; i++) {
+      transcript += event.results[i][0].transcript + " ";
+    }
+
+    transcript = transcript.trim();
+
+    if (transcript) {
+      setForm((current) => ({
+        ...current,
+        description: transcript,
+      }));
+    }
+  };
+
+  recognition.onerror = (event) => {
     setRecording(false);
-    setMediaRecorder(null);
+    setNlpError("Voice recognition error: " + event.error);
+  };
+
+  recognition.onend = () => {
+    setRecording(false);
+    setMessage("Voice input completed. Review your complaint.");
+  };
+
+  try {
+    recognition.start();
+  } catch (error) {
+    setRecording(false);
+    setNlpError(error.message);
   }
+}
+
+
+
+function stopVoiceRecording() {
+  if (speechRecognition) {
+    speechRecognition.stop();
+  }
+
+  setRecording(false);
+}
+
+
 
   async function runNlpAnalysis() {
     if (!form.description.trim()) {
@@ -657,7 +696,17 @@ const { error: insertError } = await supabase
   {report.description}
 </p>
 
-<SavedAIAnalysis value={report.ai_analysis} />
+{/* AI Analysis */}
+{report.ai_analysis && (
+  <div className="mt-3 rounded-lg border border-blue-400/30 bg-blue-500/10 p-3">
+    <p className="text-sm font-semibold text-blue-300">
+      AI Analysis
+    </p>
+    <p className="mt-1 text-sm text-slate-200 whitespace-pre-line">
+      {report.ai_analysis}
+    </p>
+  </div>
+)}
 
 {/* AI Priority */}
 <div className="mt-3">
