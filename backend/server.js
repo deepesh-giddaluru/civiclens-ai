@@ -13,7 +13,7 @@ app.use(cors({
   "http://localhost:5174",
   "http://localhost:5175",
   "http://localhost:5176",
-  "https://civiclens-ai-roan.vercel.app"
+  "https://civiclens-ai-roan.vercel.app",
   "https://civiclens-d9u6krw6-deepesh-giddalurus-projects.vercel.app"
 ],
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
