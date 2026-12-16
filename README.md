@@ -86,7 +86,7 @@ npm install
 Create a `.env` file inside `backend/`:
 
 ```env
-OPENAI_API_KEY=your_openai_api_key
+Gemini_API=your_openai_api_key
 PORT=5000
 ```
 
